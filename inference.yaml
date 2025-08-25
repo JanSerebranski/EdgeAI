@@ -1,0 +1,90 @@
+# Edge-AI Parking Detection - Inference Configuration
+# Optimized for real-time edge deployment
+
+inference:
+  # Model inference settings
+  confidence_threshold: 0.5
+  temporal_smoothing: true
+  smoothing_window: 5
+  input_size: [224, 224, 3]
+  
+  # Performance optimization
+  batch_size: 1
+  num_threads: 4
+  use_xnnpack: true
+  
+  # Edge deployment settings
+  memory_optimization: true
+  cpu_only: false
+
+visualization:
+  # ROI visualization settings
+  show_roi: true
+  show_confidence: true
+  show_fps: true
+  show_latency: true
+  
+  # Color scheme for ROI overlays
+  roi_colors:
+    empty: [0, 255, 0]      # Green
+    occupied: [0, 0, 255]   # Red
+    unknown: [128, 128, 128] # Gray
+  
+  # Text and overlay settings
+  font_scale: 0.6
+  font_thickness: 2
+  overlay_alpha: 0.3
+
+camera:
+  # Camera settings
+  width: 1280
+  height: 720
+  fps: 30
+  buffer_size: 1
+  
+  # Auto-exposure and white balance
+  auto_exposure: true
+  auto_white_balance: true
+
+performance:
+  # Performance monitoring
+  track_fps: true
+  track_latency: true
+  history_size: 100
+  
+  # Performance targets
+  target_fps: 30
+  max_latency_ms: 50
+  
+  # Logging
+  log_performance: true
+  log_interval: 60  # seconds
+
+# ROI processing settings
+roi_processing:
+  # ROI extraction
+  padding: 5  # pixels
+  min_roi_size: [32, 32]
+  max_roi_size: [512, 512]
+  
+  # Preprocessing
+  normalize: true
+  resize_method: "bilinear"
+  
+  # Post-processing
+  apply_nms: false
+  nms_threshold: 0.5
+
+# Edge deployment specific settings
+edge:
+  # Hardware optimization
+  optimize_for_latency: true
+  optimize_for_memory: true
+  
+  # Model format preferences
+  prefer_tflite: true
+  use_quantization: true
+  
+  # Resource limits
+  max_memory_mb: 100
+  max_cpu_percent: 80
